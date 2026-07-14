@@ -221,6 +221,48 @@
       color: var(--accent);
     }
 
+    .floating-contact-btn {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 60;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #071018;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-contact-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.45);
+    }
+
+    .floating-contact-panel {
+      position: fixed;
+      left: 20px;
+      bottom: 90px;
+      z-index: 59;
+      width: min(92vw, 320px);
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(15,17,23,0.96);
+      border: 1px solid rgba(var(--accent-rgb),0.25);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      display: none;
+    }
+    .floating-contact-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
     .project-card {
       position: relative;
       overflow: hidden;
@@ -776,7 +818,21 @@
         Estou aberto a oportunidades, colaborações e bons papos sobre tecnologia. Me manda uma mensagem!
       </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-2xl">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-5 max-w-4xl">
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/5511943629963" target="_blank" rel="noopener noreferrer"
+           class="reveal project-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center group">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 contact-icon-accent2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-white font-semibold text-sm mb-1">WhatsApp</p>
+            <p class="text-slate-500 text-xs font-mono">+55 (11) 94362-9963</p>
+          </div>
+        </a>
 
         <!-- Email -->
         <a href="mailto:Pedro20030608@gmail.com"
@@ -823,6 +879,38 @@
       </div>
     </div>
   </section>
+
+  <!-- ─── FLOATING CONTACT BUTTON ─────────────────────────────────────── -->
+  <button id="floating-contact-btn" class="floating-contact-btn" aria-label="Abrir contatos">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" />
+    </svg>
+  </button>
+
+  <div id="floating-contact-panel" class="floating-contact-panel">
+    <div class="flex items-center justify-between mb-3">
+      <p class="text-sm font-semibold text-white">Contatos</p>
+      <button id="floating-contact-close" class="text-slate-400 hover:text-accent" aria-label="Fechar contatos">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="flex flex-col gap-2">
+      <a href="https://wa.me/5511943629963" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-card/70 px-3 py-2 text-sm text-slate-300 hover:text-accent hover:border-accent/40 transition-colors">
+        WhatsApp · +55 (11) 94362-9963
+      </a>
+      <a href="mailto:Pedro20030608@gmail.com" class="rounded-xl border border-border bg-card/70 px-3 py-2 text-sm text-slate-300 hover:text-accent hover:border-accent/40 transition-colors">
+        Email · Pedro20030608@gmail.com
+      </a>
+      <a href="https://github.com/Impedrohenriq" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-card/70 px-3 py-2 text-sm text-slate-300 hover:text-accent hover:border-accent/40 transition-colors">
+        GitHub · @Impedrohenriq
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-border bg-card/70 px-3 py-2 text-sm text-slate-300 hover:text-accent hover:border-accent/40 transition-colors">
+        LinkedIn · Pedro Henrique
+      </a>
+    </div>
+  </div>
 
   <!-- ─── FOOTER ─────────────────────────────────────────────────────────── -->
   <footer class="py-8 px-6 border-t border-border">
@@ -895,6 +983,24 @@
     }
 
     runTyping();
+
+    // Floating contact menu
+    const floatingBtn = document.getElementById('floating-contact-btn');
+    const floatingPanel = document.getElementById('floating-contact-panel');
+    const floatingClose = document.getElementById('floating-contact-close');
+
+    function toggleFloatingContacts() {
+      floatingPanel.classList.toggle('open');
+    }
+
+    floatingBtn.addEventListener('click', toggleFloatingContacts);
+    floatingClose.addEventListener('click', toggleFloatingContacts);
+
+    document.addEventListener('click', (event) => {
+      if (!floatingPanel.contains(event.target) && !floatingBtn.contains(event.target)) {
+        floatingPanel.classList.remove('open');
+      }
+    });
 
     // Mobile menu
     const menuBtn = document.getElementById('menu-btn');
